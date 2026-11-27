@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scope Change Calculator</title>
+  <meta name="description" content="Price extra work on a project: add hours, rates, and fixed costs, see the revised project total, and print a change summary for your client.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="screen">
+    <header class="tool-head">
+      <div>
+        <h1>Scope Change Calculator</h1>
+        <p class="lede">When a client asks for more, price the extra hours and costs, see the new project total, and print a summary they can approve.</p>
+      </div>
+      <div class="button-row">
+        <button type="button" class="button" id="demo-button">Load demo</button>
+        <button type="button" class="button" id="new-button">New change</button>
+        <button type="button" class="button button--primary" id="print-button">Print change summary</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <noscript><p class="alert">This tool needs JavaScript. Turn it on for this page and reload.</p></noscript>
+      <div class="editor">
+        <div id="storage-alert" class="alert" role="alert" hidden></div>
+        <div id="message" class="message" hidden>
+          <p id="message-text" role="status"></p>
+          <button type="button" class="link-button" id="undo-button" hidden>Undo</button>
+        </div>
+
+        <form id="doc-form" novalidate autocomplete="off">
+          <section class="panel" aria-labelledby="project-title">
+            <h2 id="project-title">Project</h2>
+            <div class="field-grid">
+              <div class="field field--wide"><label for="f-project">Project</label><input id="f-project" name="project" maxlength="120"></div>
+              <div class="field field--wide"><label for="f-client">Client</label><input id="f-client" name="client" maxlength="120"></div>
+              <div class="field"><label for="f-original">Original project total</label><input id="f-original" name="originalTotal" inputmode="decimal" placeholder="4500"><p class="error" data-error="original"></p></div>
+              <div class="field"><label for="f-currency">Currency</label>
+                <select id="f-currency" name="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>MAD</option></select></div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="change-title">
+            <h2 id="change-title">The change</h2>
+            <div class="field-grid">
+              <div class="field"><label for="f-reference">Reference</label><input id="f-reference" name="reference" maxlength="30"></div>
+              <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date"></div>
+              <div class="field"><label for="f-days">Extra days needed <span class="hint">(optional)</span></label><input id="f-days" name="extraDays" inputmode="numeric" placeholder="0"><p class="error" data-error="days"></p></div>
+              <div class="field field--wide"><label for="f-description">What’s changing</label><textarea id="f-description" name="description" rows="3" maxlength="2000" placeholder="What the client asked for, in plain words."></textarea></div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="hours-title">
+            <div class="panel-head">
+              <h2 id="hours-title">Extra hours</h2>
+              <button type="button" class="button button--small" id="add-hours">Add hours</button>
+            </div>
+            <div class="rows" id="hours-rows"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="costs-title">
+            <div class="panel-head">
+              <h2 id="costs-title">Fixed costs</h2>
+              <button type="button" class="button button--small" id="add-cost">Add cost</button>
+            </div>
+            <p class="hint" id="costs-empty">Software, stock photos, outside help, or anything with a set price.</p>
+            <div class="rows" id="cost-rows"></div>
+          </section>
+        </form>
+      </div>
+
+      <aside class="panel totals" aria-labelledby="totals-title">
+        <h2 id="totals-title">Revised total</h2>
+        <dl class="sums">
+          <div><dt>Original project total</dt><dd id="t-original">–</dd></div>
+          <div><dt>Extra hours <span class="hint" id="t-hours-count"></span></dt><dd id="t-labor">–</dd></div>
+          <div><dt>Fixed costs</dt><dd id="t-costs">–</dd></div>
+          <div class="sum-change"><dt>This change</dt><dd id="t-change">–</dd></div>
+          <div class="sum-revised"><dt>Revised project total</dt><dd id="t-revised">–</dd></div>
+        </dl>
+        <p class="hint" id="t-note" role="status"></p>
+      </aside>
+    </main>
+
+    <footer class="tool-foot">
+      <p>Saved only in this browser, on this device. Print or save the summary as a PDF to send it.</p>
+    </footer>
+  </div>
+
+  <article class="print-view" id="print-view" aria-hidden="true"></article>
+
+  <script src="core.js"></script>
+  <script src="demo-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
